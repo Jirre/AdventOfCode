@@ -29,7 +29,7 @@ class Updater {
         var context = BrowsingContext.New(Configuration.Default
             .With(requester)
             .WithDefaultLoader()
-            .WithCss()
+            .WithCalendarCss()
             .WithDefaultCookies()
         );
         context.SetCookie(new Url(baseAddress.ToString()), "session=" + session);
