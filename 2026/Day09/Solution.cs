@@ -104,8 +104,12 @@ public class Grid
     public long Score() =>
         _solved.Keys
             .Where(pos => _solved[pos].Count == 2)
-            .Sum(pos => SHAPES[ShapeToConnection(pos)].Time * 
-                1L + pos.y + 1000L * pos.x); // +1 per y, +1000 per x
+            .Sum(pos => SHAPES[ShapeToConnection(pos)].Time * PositionFactor(pos));
+
+    /// <summary>
+    /// 1 + tiles from the top edge + 1000 * tiles from the left edge
+    /// </summary>
+    private static long PositionFactor(Vector2Int pos) => 1L + pos.y + 1000L * pos.x;
 
     /// <summary>
     /// Once everything is one group, the last edge may close the loop; before that, none may.
