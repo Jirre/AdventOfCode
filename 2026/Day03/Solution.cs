@@ -1,8 +1,9 @@
+
 namespace AdventOfCode.Y2026.Day03;
 
-using System;
 using System.Collections.Generic;
 using System.Linq;
+using Shared.Parsing;
 using V2 = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Foggy Forest")]
@@ -63,7 +64,7 @@ class Solution : Solver
     /// </summary>
     private static HashSet<V2> Parse(string input) =>
         input
-            .Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries)
+            .Lines()
             .SelectMany((line, y) => Enumerable.Range(0, line.Length)
                 .Where(x => line[x] == '#')
                 .Select(x => new V2(x, y)))

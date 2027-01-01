@@ -3,6 +3,7 @@ namespace AdventOfCode.Y2024.Day20;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Shared.Parsing;
 using V2 = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Race Condition")]
@@ -50,7 +51,7 @@ class Solution : Solver
     /// <returns>A <see cref="Map"/> object containing the wall matrix, starting position, and goal position.</returns>
     private static Map ParseMap(string input)
     {
-        string[] lines = input.Split("\n", StringSplitOptions.RemoveEmptyEntries);
+        string[] lines = input.Lines();
         int width = lines[0].Length, height = lines.Length;
 
         bool[,] isWall = new bool[width, height];

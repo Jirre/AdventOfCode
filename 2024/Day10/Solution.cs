@@ -1,8 +1,8 @@
 namespace AdventOfCode.Y2024.Day10;
 
-using System;
 using System.Collections.Generic;
 using System.Linq;
+using Shared.Parsing;
 using V2 = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Hoof It")]
@@ -19,7 +19,7 @@ class Solution : Solver {
     }
 
     private static Dictionary<V2, char> ParseMap(string input) {
-        string[] rows = input.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        string[] rows = input.Lines();
         Dictionary<V2, char> map = new Dictionary<V2, char>(rows.Length * rows[0].Length);
         for (int y = 0; y < rows.Length; y++) {
             int invY = -y;

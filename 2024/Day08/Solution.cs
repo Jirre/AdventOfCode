@@ -3,6 +3,7 @@ namespace AdventOfCode.Y2024.Day08;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Shared.Parsing;
 using Vector2Int = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Resonant Collinearity")]
@@ -13,7 +14,7 @@ class Solution : Solver
 
     private static Dictionary<Vector2Int, char> ParseMap(string input)
     {
-        string[] lines = input.Split('\n');
+        string[] lines = input.Lines();
         Dictionary<Vector2Int, char> map = new();
 
         for (int y = 0; y < lines.Length; y++)

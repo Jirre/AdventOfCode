@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using System.Text.RegularExpressions;
+using Shared.Parsing;
 using Microsoft.Z3;
 
 [ProblemName("Factory")]
@@ -123,7 +124,7 @@ class Solution : AdventOfCode.Solver
     #endregion
     
     private static List<Machine> ParseMachines(string input)
-        => input.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries)
+        => input.Lines()
                 .Select(ParseMachine)
                 .ToList();
 

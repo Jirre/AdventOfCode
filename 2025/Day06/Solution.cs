@@ -3,13 +3,14 @@ namespace AdventOfCode.Y2025.Day06;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Shared.Parsing;
 
 [ProblemName("Trash Compactor")]
 class Solution : Solver {
 
     public object PartOne(string input)
     {
-        List<string> lines = input.Split('\n').Select(l => l.TrimEnd('\r')).ToList();
+        List<string> lines = input.Lines().ToList();
         List<List<string>> columns = ParseColumns(lines);
 
         long total = 0;

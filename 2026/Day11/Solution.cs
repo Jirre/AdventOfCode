@@ -3,6 +3,7 @@ namespace AdventOfCode.Y2026.Day11;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Shared.Parsing;
 
 [ProblemName("Sprawling Warehouse")]
 class Solution : Solver 
@@ -13,7 +14,7 @@ class Solution : Solver
     {
         long value = 2026L;
 
-        foreach (string line in input.Split("\n"))
+        foreach (string line in input.Lines())
         {
             string[] parts = line.Split(' ');
 

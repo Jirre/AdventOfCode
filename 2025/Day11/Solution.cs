@@ -3,6 +3,7 @@ namespace AdventOfCode.Y2025.Day11;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Shared.Parsing;
 
 [ProblemName("Reactor")]
 class Solution : Solver {
@@ -19,7 +20,7 @@ class Solution : Solver {
     }
     
     private static Dictionary<string, List<string>> ParseGraph(string input) =>
-        input.Split('\n', StringSplitOptions.RemoveEmptyEntries)
+        input.Lines()
              .Select(line => line.Split(':', 2))
              .ToDictionary(
                 p => p[0].Trim(),

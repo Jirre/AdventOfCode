@@ -2,18 +2,16 @@ namespace AdventOfCode.Y2026.Day04;
 
 using System;
 using System.Linq;
+using Shared.Parsing;
 
 [ProblemName("Perilous Pier")]
-class Solution : Solver 
+class Solution : Solver
 {
     /// <summary>
     /// Solve the individual barcode lines.
     /// </summary>
     public object PartOne(string input) =>
-        Solve(input.Split(
-            new[] { '\r', '\n' },
-            StringSplitOptions.RemoveEmptyEntries
-        ));
+        Solve(input.Lines());
 
     /// <summary>
     /// Solve the joining the input.

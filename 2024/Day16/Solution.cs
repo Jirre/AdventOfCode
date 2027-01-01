@@ -1,8 +1,8 @@
 namespace AdventOfCode.Y2024.Day16;
 
-using System;
 using System.Collections.Generic;
 using System.Linq;
+using Shared.Parsing;
 using V2 = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Reindeer Maze")]
@@ -81,7 +81,7 @@ class Solution : Solver {
     }
 
     private static (char[][] grid, V2 start, V2 goal) Parse(string input) {
-        string[] lines = input.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        string[] lines = input.Lines();
         char[][] grid = lines.Select(l => l.ToCharArray()).ToArray();
         V2 s = default, g = default;
 

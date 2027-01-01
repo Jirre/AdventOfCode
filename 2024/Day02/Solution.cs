@@ -3,6 +3,7 @@ namespace AdventOfCode.Y2024.Day02;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Shared.Parsing;
 
 [ProblemName("Red-Nosed Reports")]
 class Solution : Solver {
@@ -17,7 +18,7 @@ class Solution : Solver {
     
     private static IEnumerable<int[]> ParseLine(string input)
     {
-        foreach (string line in input.Split('\n'))
+        foreach (string line in input.Lines())
         {
             if (string.IsNullOrWhiteSpace(line))
                 continue;

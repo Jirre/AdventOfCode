@@ -1,8 +1,9 @@
+namespace AdventOfCode.Y2024.Day19;
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
-
-namespace AdventOfCode.Y2024.Day19;
+using Shared.Parsing;
 
 [ProblemName("Linen Layout")]
 class Solution : Solver {
@@ -20,7 +21,7 @@ class Solution : Solver {
             .GroupBy(t => t[0])
             .ToDictionary(g => g.Key, g => g.ToArray());
 
-        string[] patterns = blocks[1].Split("\n", StringSplitOptions.RemoveEmptyEntries);
+        string[] patterns = blocks[1].Lines();
 
         foreach (string pattern in patterns) {
             long[] cache = new long[pattern.Length + 1];

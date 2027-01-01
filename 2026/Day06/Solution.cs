@@ -3,6 +3,7 @@ namespace AdventOfCode.Y2026.Day06;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Shared.Parsing;
 using V2 = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Obscured Airfield")]
@@ -16,7 +17,7 @@ class Solution : Solver
 
         public Grid(string input)
         {
-            foreach (string raw in input.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+            foreach (string raw in input.Lines())
             {
                 string[] parts = raw.Split('-', 2);
                 foreach (string other in parts[1].Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))

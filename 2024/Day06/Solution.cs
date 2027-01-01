@@ -3,6 +3,7 @@ namespace AdventOfCode.Y2024.Day06;
 using System.Collections.Generic;
 using System.Linq;
 using V2 = Shared.Numerics.Vector2<int>;
+using Shared.Parsing;
 
 [ProblemName("Guard Gallivant")]
 class Solution : Solver
@@ -62,7 +63,7 @@ class Solution : Solver
 
     private static Map ParseMap(string input)
     {
-        string[] lines = input.Split('\n');
+        string[] lines = input.Lines();
         Dictionary<V2, char> nodes = new Dictionary<V2, char>();
 
         for (int y = 0; y < lines.Length; y++)

@@ -2,6 +2,7 @@ namespace AdventOfCode.Y2024.Day15;
 
 using System.Collections.Generic;
 using System.Linq;
+using Shared.Parsing;
 using V2 = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Warehouse Woes")]
@@ -78,7 +79,7 @@ class Solution : Solver {
 
     private static (char[][] grid, V2[] moves, V2 robot) Parse(string input) {
         string[] blocks = input.Split("\n\n");
-        char[][] grid = blocks[0].Split('\n').Select(l => l.ToCharArray()).ToArray();
+        char[][] grid = blocks[0].Lines().Select(l => l.ToCharArray()).ToArray();
         
         V2[] moves = blocks[1].Where(c => "^v<>".Contains(c)).Select(c => c switch {
             '^' => new V2(0, -1),

@@ -2,6 +2,7 @@ namespace AdventOfCode.Y2024.Day04;
 
 using System.Collections.Generic;
 using System.Linq;
+using Shared.Parsing;
 using V2 = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Ceres Search")]
@@ -32,7 +33,7 @@ class Solution : Solver
     
     private static Dictionary<V2, char> ParseMap(string input)
     {
-        string[] lines = input.Split('\n');
+        string[] lines = input.Lines();
         Dictionary<V2, char> map = new Dictionary<V2, char>();
 
         for (int y = 0; y < lines.Length; y++)

@@ -1,8 +1,8 @@
-
 namespace AdventOfCode.Y2024.Day21;
 
 using System;
 using System.Collections.Generic;
+using Shared.Parsing;
 using V2 = Shared.Numerics.Vector2<int>;
 using Cache = System.Collections.Concurrent.ConcurrentDictionary<(char currentKey, char nextKey, int depth), long>;
 
@@ -19,7 +19,7 @@ class Solution : Solver {
             _keys = new Dictionary<V2, char>();
             _positions = new Dictionary<char, V2>();
 
-            string[] lines = layout.Split('\n');
+            string[] lines = layout.Lines();
 
             for (int y = 0; y < lines.Length; y++)
             {

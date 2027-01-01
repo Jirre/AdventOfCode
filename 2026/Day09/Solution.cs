@@ -3,6 +3,7 @@ namespace AdventOfCode.Y2026.Day09;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Shared.Parsing;
 using V2 = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Peaceful Parlor")]
@@ -48,7 +49,7 @@ public class Grid
     /// </summary>
     public Grid(string input)
     {
-        _rows = input.Replace("\r", "").Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        _rows = input.Lines();
         _width = _rows[0].Length;
         
         List<V2> open = 

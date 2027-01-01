@@ -3,11 +3,12 @@ namespace AdventOfCode.Y2025.Day08;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using V3 = Shared.Numerics.Vector3<int>;
+using Shared.Parsing;
+using V3 = Shared.Numerics.Vector3<long>;
 
 [ProblemName("Playground")]
 class Solution : Solver {
-    
+
     public object PartOne(string input)
     {
         List<V3> points = ParseCoordinates(input);
@@ -21,12 +22,9 @@ class Solution : Solver {
             Pair pair = pairs[i];
             unions.Join(pair.A, pair.B);
         }
-        
-        List<int> sizes = unions.GetUnionSizes();
-        
-        int[] top3 = sizes.OrderByDescending(x => x).Take(3).ToArray();
 
-        return top3[0] * top3[1] * top3[2];
+        List<int> sizes = unions.GetUnionSizes();
+        return sizes.OrderByDescending(x => x).Take(3).Aggregate((a, b) => a * b);
     }
 
     public object PartTwo(string input)
@@ -45,7 +43,7 @@ class Solution : Solver {
             // If pairs are a part of the same union already, skip
             if (!unions.Join(pair.A, pair.B)) continue;
             groups--;
-            
+
             lastA = points[pair.A];
             lastB = points[pair.B];
 
@@ -53,32 +51,27 @@ class Solution : Solver {
             if (groups == 1)
                 break;
         }
-        
-        return (long)lastA.x * (long)lastB.y;
+
+        return lastA.x * lastB.x;
     }
-    
+
     private static List<V3> ParseCoordinates(string input)
     {
         return input
-            .Split('\n', StringSplitOptions.RemoveEmptyEntries)
+            .Lines()
             .Select(line =>
             {
                 string[] parts = line.Split(',');
                 return new V3(
-                    int.Parse(parts[0]),
-                    int.Parse(parts[1]),
-                    int.Parse(parts[2])
+                    long.Parse(parts[0]),
+                    long.Parse(parts[1]),
+                    long.Parse(parts[2])
                 );
             })
             .ToList();
     }
 
-    private readonly struct Pair(int a, int b, long distance)
-    {
-        public readonly int A = a;
-        public readonly int B = b;
-        public readonly long Distance = distance;
-    }
+    private readonly record struct Pair(int A, int B, long Distance);
 
     /// <summary>
     /// Get for each point all distances to all other points without doing duplicate work
@@ -94,7 +87,7 @@ class Solution : Solver {
 
         return result;
     }
-    
+
     private class UnionHandler
     {
         private readonly int[] _parent;

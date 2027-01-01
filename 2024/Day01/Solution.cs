@@ -2,6 +2,7 @@ namespace AdventOfCode.Y2024.Day01;
 
 using System;
 using System.Collections.Generic;
+using Shared.Parsing;
 
 [ProblemName("Historian Hysteria")]
 class Solution : Solver {
@@ -46,7 +47,7 @@ class Solution : Solver {
     {
         List<int> numbers = new List<int>();
 
-        foreach (string line in input.Split('\n'))
+        foreach (string line in input.Lines())
         {
             if (string.IsNullOrWhiteSpace(line))
                 continue;

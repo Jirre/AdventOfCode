@@ -2,6 +2,7 @@ namespace AdventOfCode.Y2025.Day05;
 
 using System;
 using System.Collections.Generic;
+using Shared.Parsing;
 
 [ProblemName("Cafeteria")]
 class Solution : Solver {
@@ -35,7 +36,7 @@ class Solution : Solver {
         string[] sections = input.Split("\n\n", StringSplitOptions.RemoveEmptyEntries);
 
         // -------- RANGES -------- //
-        string[] lines = sections[0].Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        string[] lines = sections[0].Lines();
 
         List<Range> all = new List<Range>(lines.Length);
 
@@ -66,7 +67,7 @@ class Solution : Solver {
         }
 
         // -------- IDS -------- //
-        string[] idLines = sections[1].Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        string[] idLines = sections[1].Lines();
         List<long> ids = new List<long>(idLines.Length);
 
         foreach (string s in idLines)

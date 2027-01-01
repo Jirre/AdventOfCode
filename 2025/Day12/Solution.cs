@@ -3,6 +3,7 @@ namespace AdventOfCode.Y2025.Day12;
 using System;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Shared.Parsing;
 
 [ProblemName("Christmas Tree Farm")]
 class Solution : Solver {
@@ -33,7 +34,7 @@ class Solution : Solver {
     }
 
     private static Area[] ParseAreas(string cells) {
-        string[] lines = cells.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        string[] lines = cells.Lines();
         Area[] areas = new Area[lines.Length];
 
         for (int i = 0; i < lines.Length; i++) {

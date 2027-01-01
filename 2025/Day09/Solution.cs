@@ -1,8 +1,8 @@
 namespace AdventOfCode.Y2025.Day09;
 
-using System;
 using System.Collections.Generic;
 using System.Linq;
+using Shared.Parsing;
 using V2 = Shared.Numerics.Vector2<int>;
 using Rect = Shared.Numerics.Rect<long>;
 
@@ -30,8 +30,9 @@ class Solution : Solver
             .FirstOrDefault().Area;
     }
 
-    private static V2[] ParsePoints(string input) {
-        string[] lines = input.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+    private static V2[] ParsePoints(string input)
+    {
+        string[] lines = input.Lines();
         V2[] points = new V2[lines.Length];
         for (int i = 0; i < lines.Length; i++) {
             string[] parts = lines[i].Split(',');

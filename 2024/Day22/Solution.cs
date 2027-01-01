@@ -1,6 +1,7 @@
-using System.Linq;
-
 namespace AdventOfCode.Y2024.Day22;
+
+using System.Linq;
+using Shared.Parsing;
 
 [ProblemName("Monkey Market")]
 class Solution : Solver
@@ -46,7 +47,7 @@ class Solution : Solver
     }
     
     private static int[] ParseSeeds(string input) =>
-        [.. input.Split('\n').Select(int.Parse)];
+        [.. input.Lines().Select(int.Parse)];
 
     /// <summary>
     /// Calculates a sequence based on the provided seed and updates tracking arrays

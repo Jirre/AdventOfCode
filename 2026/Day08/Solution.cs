@@ -2,6 +2,7 @@ namespace AdventOfCode.Y2026.Day08;
 
 using System;
 using System.Linq;
+using Shared.Parsing;
 
 [ProblemName("Word Pass")]
 class Solution : Solver {
@@ -12,7 +13,7 @@ class Solution : Solver {
 
     private static string Solve(string input, long offset)
     {
-        string[] properties = input.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+        string[] properties = input.Lines()
             .Select(l => l.Split(':')[1].Trim())
             .ToArray();
 

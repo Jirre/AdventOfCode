@@ -4,6 +4,7 @@ using System;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using Shared.Parsing;
 using V2 = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Restroom Redoubt")]
@@ -71,7 +72,7 @@ class Solution : Solver {
     }
 
     private static Entity[] Parse(string input) {
-        string[] lines = input.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        string[] lines = input.Lines();
         Entity[] entities = new Entity[lines.Length];
 
         for (int i = 0; i < lines.Length; i++) {

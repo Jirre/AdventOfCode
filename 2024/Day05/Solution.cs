@@ -1,3 +1,5 @@
+using Shared.Parsing;
+
 namespace AdventOfCode.Y2024.Day05;
 
 using System;
@@ -32,12 +34,12 @@ class Solution : Solver
     {
         string[] parts = input.Split("\n\n");
 
-        HashSet<string> ordering = new HashSet<string>(parts[0].Split("\n"));
+        HashSet<string> ordering = new HashSet<string>(parts[0].Lines());
 
         Comparer<string> comparer = Comparer<string>.Create((p1, p2) =>
             ordering.Contains(p1 + "|" + p2) ? -1 : 1);
 
-        string[][] updates = parts[1].Split("\n")
+        string[][] updates = parts[1].Lines()
             .Select(line => line.Split(","))
             .ToArray();
 

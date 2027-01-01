@@ -2,6 +2,7 @@ namespace AdventOfCode.Y2026.Day07;
 
 using System;
 using System.Collections.Generic;
+using Shared.Parsing;
 using Microsoft.Z3;
 
 [ProblemName("Lava Flows")]
@@ -15,7 +16,7 @@ class Solution : AdventOfCode.Solver
 
     private string Solve(string input, string target)
     {
-        string[] lines = input.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        string[] lines = input.Lines();
 
         // Context
         using Context context = new Context();

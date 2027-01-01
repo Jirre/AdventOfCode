@@ -2,11 +2,9 @@ namespace AdventOfCode.Y2024.Day07;
 
 using System;
 using System.Collections.Generic;
-using System.Collections.Immutable;
 using System.Linq;
 using System.Text.RegularExpressions;
-using System.Text;
-using System.Numerics;
+using Shared.Parsing;
 
 [ProblemName("Bridge Repair")]
 class Solution : Solver {
@@ -17,7 +15,7 @@ class Solution : Solver {
     private static IEnumerable<long> Filter(string input, Func<long, long, long[], bool> check)
     {
         return input
-            .Split('\n', StringSplitOptions.RemoveEmptyEntries)
+            .Lines()
             .Select(line =>
             {
                 long[] parts = Regex.Matches(line, @"\d+")

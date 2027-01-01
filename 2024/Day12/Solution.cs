@@ -3,6 +3,7 @@ namespace AdventOfCode.Y2024.Day12;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Shared.Parsing;
 using V2 = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Garden Groups")]
@@ -74,7 +75,7 @@ class Solution : Solver {
     /// </summary>
     private static List<HashSet<V2>> FindRegions(string input)
     {
-        string[] lines = input.Split('\n', StringSplitOptions.RemoveEmptyEntries);
+        string[] lines = input.Lines();
         HashSet<V2> visited = [];
         List<HashSet<V2>> regions = [];
 

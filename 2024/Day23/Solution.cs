@@ -1,12 +1,12 @@
-using System.Collections.Generic;
-
 namespace AdventOfCode.Y2024.Day23;
 
 using System;
+using System.Collections.Generic;
 using System.Linq;
+using Shared.Parsing;
 
-using Graph = Dictionary<string, HashSet<string>>;
-using Network = HashSet<string>;
+using Graph = System.Collections.Generic.Dictionary<string, System.Collections.Generic.HashSet<string>>;
+using Network = System.Collections.Generic.HashSet<string>;
 
 [ProblemName("LAN Party")]
 class Solution : Solver
@@ -134,7 +134,7 @@ class Solution : Solver
     {
         Graph graph = [];
 
-        foreach (string line in input.Split('\n'))
+        foreach (string line in input.Lines())
         {
             if (line.Length == 0)
                 continue;

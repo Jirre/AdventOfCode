@@ -1,7 +1,8 @@
+
 namespace AdventOfCode.Y2025.Day07;
 
 using System.Collections.Generic;
-using System.Linq;
+using Shared.Parsing;
 
 [ProblemName("Laboratories")]
 class Solution : Solver {
@@ -10,7 +11,7 @@ class Solution : Solver {
 
     public object PartOne(string input)
     {
-        string[] grid = ParseGrid(input);
+        string[] grid = input.Lines();
         (int startRow, int startCol) = FindStart(grid);
 
         return CountSplits(grid, startRow, startCol);
@@ -50,7 +51,7 @@ class Solution : Solver {
 
     public object PartTwo(string input)
     {
-        string[] grid = ParseGrid(input);
+        string[] grid = input.Lines();
         (int startRow, int startCol) = FindStart(grid);
         long timelines = CountUniqueRoutes(grid, startRow, startCol);
         return timelines;
@@ -115,9 +116,6 @@ class Solution : Solver {
     }
 
     #endregion
-    
-    private static string[] ParseGrid(string input) => 
-        input.Split('\n').Select(r => r.TrimEnd('\r')).ToArray();
     
     private static (int row, int col) FindStart(string[] grid) =>
         (0, grid[0].IndexOf('S'));
