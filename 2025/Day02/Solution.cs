@@ -1,8 +1,8 @@
-using System;
-using System.Numerics;
 
 namespace AdventOfCode.Y2025.Day02;
 
+using System;
+using System.Numerics;
 using System.Collections.Generic;
 using System.Linq;
 

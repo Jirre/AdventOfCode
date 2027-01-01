@@ -3,7 +3,7 @@ namespace AdventOfCode.Y2026.Day03;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Shared.Numerics;
+using V2 = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Foggy Forest")]
 class Solution : Solver 
@@ -13,13 +13,13 @@ class Solution : Solver
     /// </summary>
     public object PartOne(string input)
     {
-        HashSet<Vector2Int> trees = Parse(input);
-        Vector2Int[] positions = trees.ToArray();
+        HashSet<V2> trees = Parse(input);
+        V2[] positions = trees.ToArray();
         long count = 0;
         
-        foreach (Vector2Int a in positions)
+        foreach (V2 a in positions)
         {
-            foreach (Vector2Int b in positions)
+            foreach (V2 b in positions)
             {
                 // Only consider pairs on the same row, going right.
                 if (b.y != a.y || b.x <= a.x)
@@ -42,8 +42,8 @@ class Solution : Solver
     /// </summary>
     public object PartTwo(string input)
     {
-        HashSet<Vector2Int> trees = Parse(input);
-        Vector2Int[] positions = trees.ToArray();
+        HashSet<V2> trees = Parse(input);
+        V2[] positions = trees.ToArray();
         long count = 0;
 
         for (int i = 0; i < positions.Length; i++)
@@ -61,21 +61,21 @@ class Solution : Solver
     /// <summary>
     /// Parses the tree map into a set of their positions.
     /// </summary>
-    private static HashSet<Vector2Int> Parse(string input) =>
+    private static HashSet<V2> Parse(string input) =>
         input
             .Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries)
             .SelectMany((line, y) => Enumerable.Range(0, line.Length)
                 .Where(x => line[x] == '#')
-                .Select(x => new Vector2Int(x, y)))
+                .Select(x => new V2(x, y)))
             .ToHashSet();
     
     /// <summary>
     /// Counts squares with the given tree pair as a side, on either side of that edge.
     /// </summary>
     private static int CountSquares(
-        HashSet<Vector2Int> trees,
-        Vector2Int a,
-        Vector2Int b)
+        HashSet<V2> trees,
+        V2 a,
+        V2 b)
     {
         int dx = b.x - a.x;
         int dy = b.y - a.y;
@@ -88,8 +88,8 @@ class Solution : Solver
             int px = -dy * direction;
             int py = dx * direction;
 
-            Vector2Int c = new Vector2Int(b.x + px, b.y + py);
-            Vector2Int d = new Vector2Int(a.x + px, a.y + py);
+            V2 c = new V2(b.x + px, b.y + py);
+            V2 d = new V2(a.x + px, a.y + py);
 
             if (trees.Contains(c) && trees.Contains(d))
                 count++;

@@ -3,13 +3,13 @@ namespace AdventOfCode.Y2026.Day12;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Shared.Numerics;
+using V2 = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Unfathomable Workshop")]
 class Solution : Solver
 {
     private class Cache : Dictionary<(char name, Port from, Port to, int level), long>;
-    private record Room(char Name, Dictionary<Vector2Int, char> Template, Dictionary<Vector2Int, char> Maze);
+    private record Room(char Name, Dictionary<V2, char> Template, Dictionary<V2, char> Maze);
     
     private const int LEVELS = 9;
     private const long INF = long.MaxValue;
@@ -83,7 +83,7 @@ class Solution : Solver
     /// <summary>
     /// Cost of stepping into `cell` from a neighboring cell.
     /// </summary>
-    private static long CrossCost(Room room, Vector2Int cell, int level) {
+    private static long CrossCost(Room room, V2 cell, int level) {
         if (!room.Template.ContainsKey(cell) ||     // Outer Bounds
             (level == 0 && room.Maze[cell] == '#')) // Walls
             return INF;
@@ -112,38 +112,38 @@ class Solution : Solver
         {
             string[] parts = block.Trim().Split("\n\n");
             char name = parts[0].Split('"')[1][0];
-            Dictionary<Vector2Int, char> template = ParseGrid(parts[1]);
-            Dictionary<Vector2Int, char> maze = ParseGrid(parts[2]);
+            Dictionary<V2, char> template = ParseGrid(parts[1]);
+            Dictionary<V2, char> maze = ParseGrid(parts[2]);
             rooms[name] = new Room(name, template, maze);
         }
         return rooms;
     }
 
     // Reads a text grid into a dictionary keyed by (x = column, y = row).
-    private static Dictionary<Vector2Int, char> ParseGrid(string text) 
+    private static Dictionary<V2, char> ParseGrid(string text) 
     {
-        Dictionary<Vector2Int, char> grid = new Dictionary<Vector2Int, char>();
+        Dictionary<V2, char> grid = new Dictionary<V2, char>();
         string[] lines = text.Split('\n').Select(l => l.Trim()).ToArray();
         for (int y = 0; y < lines.Length; y++) 
         {
             for (int x = 0; x < lines[y].Length; x++) 
             {
-                grid[new Vector2Int(x, y)] = lines[y][x];
+                grid[new V2(x, y)] = lines[y][x];
             }
         }
         return grid;
     }
 }
 
-internal readonly record struct Port(ESide Side, Vector2Int Cell)
+internal readonly record struct Port(ESide Side, V2 Cell)
 {
     private const int SIZE = 19;
     private const int MID = SIZE / 2;
     
-    public static readonly Port UP    = new(ESide.Up,    new Vector2Int(MID, 0));
-    public static readonly Port DOWN  = new(ESide.Down,  new Vector2Int(MID, SIZE - 1));
-    public static readonly Port LEFT  = new(ESide.Left,  new Vector2Int(0, MID));
-    public static readonly Port RIGHT = new(ESide.Right, new Vector2Int(SIZE - 1, MID));
+    public static readonly Port UP    = new(ESide.Up,    new V2(MID, 0));
+    public static readonly Port DOWN  = new(ESide.Down,  new V2(MID, SIZE - 1));
+    public static readonly Port LEFT  = new(ESide.Left,  new V2(0, MID));
+    public static readonly Port RIGHT = new(ESide.Right, new V2(SIZE - 1, MID));
     
     public static readonly ESide[] ALL = { ESide.Up, ESide.Down, ESide.Left, ESide.Right };
     
@@ -159,13 +159,13 @@ internal readonly record struct Port(ESide Side, Vector2Int Cell)
         };
     
     // Grid offset of one step in a direction (y grows downward, as in the maze text).
-    public Vector2Int Step() => 
+    public V2 Step() => 
         Side switch 
         {
-            ESide.Up => new Vector2Int(0, -1),
-            ESide.Down => new Vector2Int(0, 1),
-            ESide.Left => new Vector2Int(-1, 0),
-            ESide.Right => new Vector2Int(1, 0),
+            ESide.Up => new V2(0, -1),
+            ESide.Down => new V2(0, 1),
+            ESide.Left => new V2(-1, 0),
+            ESide.Right => new V2(1, 0),
             _ => throw new ArgumentOutOfRangeException(nameof(Side))
         };
     

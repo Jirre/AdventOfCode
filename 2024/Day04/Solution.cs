@@ -1,22 +1,21 @@
-using System.Linq;
-
 namespace AdventOfCode.Y2024.Day04;
 
 using System.Collections.Generic;
-using Shared.Numerics;
+using System.Linq;
+using V2 = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Ceres Search")]
 class Solution : Solver
 {
     public object PartOne(string input)
     {
-        Dictionary<Vector2Int, char> map = ParseMap(input);
-        Vector2Int[] directions = new[]
+        Dictionary<V2, char> map = ParseMap(input);
+        V2[] directions = new[]
         {
-            Vector2Int.Right,
-            Vector2Int.Right + Vector2Int.Down,
-            Vector2Int.Down + Vector2Int.Left,
-            Vector2Int.Down
+            V2.Right,
+            V2.Right + V2.Down,
+            V2.Down + V2.Left,
+            V2.Down
         };
 
         return map.Keys.Sum(pt => directions.Count(dir => Matches(map, pt, dir, "XMAS")));
@@ -24,35 +23,35 @@ class Solution : Solver
 
     public object PartTwo(string input)
     {
-        Dictionary<Vector2Int, char> map = ParseMap(input);
+        Dictionary<V2, char> map = ParseMap(input);
         return map.Keys.Count(pt =>
-            Matches(map, pt + Vector2Int.Up + Vector2Int.Left, Vector2Int.Down + Vector2Int.Right, "MAS") &&
-            Matches(map, pt + Vector2Int.Down + Vector2Int.Left, Vector2Int.Up + Vector2Int.Right, "MAS")
+            Matches(map, pt + V2.Up + V2.Left, V2.Down + V2.Right, "MAS") &&
+            Matches(map, pt + V2.Down + V2.Left, V2.Up + V2.Right, "MAS")
         );
     }
     
-    private static Dictionary<Vector2Int, char> ParseMap(string input)
+    private static Dictionary<V2, char> ParseMap(string input)
     {
         string[] lines = input.Split('\n');
-        Dictionary<Vector2Int, char> map = new Dictionary<Vector2Int, char>();
+        Dictionary<V2, char> map = new Dictionary<V2, char>();
 
         for (int y = 0; y < lines.Length; y++)
         {
             string line = lines[y];
             for (int x = 0; x < line.Length; x++)
             {
-                map[new Vector2Int(x, y)] = line[x];
+                map[new V2(x, y)] = line[x];
             }
         }
 
         return map;
     }
 
-    private static bool Matches(Dictionary<Vector2Int, char> map, Vector2Int pt, Vector2Int dir, string pattern) =>
+    private static bool Matches(Dictionary<V2, char> map, V2 pt, V2 dir, string pattern) =>
         MatchesForward(map, pt, dir, pattern) || 
         MatchesReverse(map, pt, dir, pattern);
 
-    private static bool MatchesForward(Dictionary<Vector2Int, char> map, Vector2Int pt, Vector2Int dir, string pattern)
+    private static bool MatchesForward(Dictionary<V2, char> map, V2 pt, V2 dir, string pattern)
     {
         for (int i = 0; i < pattern.Length; i++)
         {
@@ -63,7 +62,7 @@ class Solution : Solver
         return true;
     }
 
-    private static bool MatchesReverse(Dictionary<Vector2Int, char> map, Vector2Int pt, Vector2Int dir, string pattern)
+    private static bool MatchesReverse(Dictionary<V2, char> map, V2 pt, V2 dir, string pattern)
     {
         for (int i = 0; i < pattern.Length; i++)
         {

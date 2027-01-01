@@ -4,29 +4,29 @@ using System;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
-using Shared.Numerics;
+using V2 = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Restroom Redoubt")]
 class Solution : Solver {
     private const int WIDTH = 101;
     private const int HEIGHT = 103;
 
-    private class Entity(Vector2Int pos, Vector2Int velocity) {
-        public Vector2Int Pos { get; private set; } = pos;
-        private Vector2Int Velocity { get; } = velocity;
+    private class Entity(V2 pos, V2 velocity) {
+        public V2 Pos { get; private set; } = pos;
+        private V2 Velocity { get; } = velocity;
         
         /// <summary>
         /// Advances the entity one step.
         /// </summary>
         public void Step() {
-            Pos = (Pos + Velocity + new Vector2Int(WIDTH, HEIGHT * 10)) % new Vector2Int(WIDTH, HEIGHT);
+            Pos = (Pos + Velocity + new V2(WIDTH, HEIGHT * 10)) % new V2(WIDTH, HEIGHT);
         }
 
         /// <summary>
         /// Returns a vector representing the quadrant ranging from (-1,-1) to (1,1).
         /// </summary>
-        public Vector2Int GetQuadrant() =>
-            new Vector2Int(Math.Sign(Pos.x - WIDTH / 2), Math.Sign(Pos.y - HEIGHT / 2));
+        public V2 GetQuadrant() =>
+            new V2(Math.Sign(Pos.x - WIDTH / 2), Math.Sign(Pos.y - HEIGHT / 2));
     }
 
     public object PartOne(string input) {
@@ -80,8 +80,8 @@ class Solution : Solver {
                 .ToArray();
 
             entities[i] = new Entity(
-                new Vector2Int(nums[0], nums[1]), 
-                new Vector2Int(nums[2], nums[3])
+                new V2(nums[0], nums[1]), 
+                new V2(nums[2], nums[3])
             );
         }
 

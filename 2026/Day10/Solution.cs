@@ -1,10 +1,9 @@
-using Shared.Numerics;
-
 namespace AdventOfCode.Y2026.Day10;
 
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using V2 = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Icy Expanse")]
 class Solution : Solver 
@@ -16,8 +15,8 @@ class Solution : Solver
     /// </summary>
     private long SolveIndividually(Map map)
     {
-        Vector2Int[] entities = map.FindAll('@');
-        Dictionary<Vector2Int, int>[] targetDistances = map.TargetDistances();
+        V2[] entities = map.FindAll('@');
+        Dictionary<V2, int>[] targetDistances = map.TargetDistances();
         return entities.Zip(targetDistances, (entity, distances) => distances[entity]).Sum();
     }
     
@@ -28,16 +27,16 @@ class Solution : Solver
     /// </summary>
     private static long SolveBroadcast(Map map)
     {
-        Vector2Int[] start = map.FindAll('@');
-        Dictionary<Vector2Int, int>[] targetDistances = map.TargetDistances();
+        V2[] start = map.FindAll('@');
+        Dictionary<V2, int>[] targetDistances = map.TargetDistances();
 
-        PriorityQueue<(Vector2Int[] Entities, int Steps), int> open = new ();
-        HashSet<Vector2Int[]> visited = new (new Comparer());
+        PriorityQueue<(V2[] Entities, int Steps), int> open = new ();
+        HashSet<V2[]> visited = new (new Comparer());
 
         open.Enqueue((start, 0), Estimate(start, targetDistances));
         while (open.Count > 0) 
         {
-            (Vector2Int[] entities, int steps) = open.Dequeue();
+            (V2[] entities, int steps) = open.Dequeue();
 
             if (!visited.Add(entities))
                 continue;
@@ -45,9 +44,9 @@ class Solution : Solver
             if (map.AllOnTarget(entities))
                 return steps;
 
-            foreach (Vector2Int direction in Map.DIRECTIONS) 
+            foreach (V2 direction in Map.DIRECTIONS) 
             {
-                Vector2Int[] moved = Broadcast(map, entities, direction);
+                V2[] moved = Broadcast(map, entities, direction);
                 if (!visited.Contains(moved)) 
                 {
                     open.Enqueue((moved, steps + 1), steps + 1 + Estimate(moved, targetDistances));
@@ -60,13 +59,13 @@ class Solution : Solver
     /// <summary>
     /// Estimates the remaining cost by finding the greatest known distance from any entity to its corresponding target.
     /// </summary>
-    private static int Estimate(Vector2Int[] entities, Dictionary<Vector2Int, int>[] distances) =>
+    private static int Estimate(V2[] entities, Dictionary<V2, int>[] distances) =>
         entities.Zip(distances, (e, d) => d[e]).Max();
 
     /// <summary>
     /// Moves each entity one step in the specified direction when the destination tile is open; otherwise leaves it in place.
     /// </summary>
-    private static Vector2Int[] Broadcast(Map map, Vector2Int[] entities, Vector2Int direction) =>
+    private static V2[] Broadcast(Map map, V2[] entities, V2 direction) =>
         entities.Select(e => map.IsOpen(e + direction) ? e + direction : e)
             .ToArray();
 
@@ -85,7 +84,7 @@ class Solution : Solver
             {
                 for (int x = 0; x < lines[y].Length; x++) 
                 {
-                    map[new Vector2Int(x, y)] = lines[y][x];
+                    map[new V2(x, y)] = lines[y][x];
                 }
             }
             product *= solveFn(map);
@@ -94,15 +93,15 @@ class Solution : Solver
     }
 }
 
-internal class Map : Dictionary<Vector2Int, char>
+internal class Map : Dictionary<V2, char>
 {
-    public static readonly Vector2Int[] DIRECTIONS =
-        [Vector2Int.Up, Vector2Int.Down, Vector2Int.Left, Vector2Int.Right];
+    public static readonly V2[] DIRECTIONS =
+        [V2.Up, V2.Down, V2.Left, V2.Right];
 
     /// <summary>
     /// Finds all positions in the map that contain the specified tile.
     /// </summary>
-    public Vector2Int[] FindAll(char tile) =>
+    public V2[] FindAll(char tile) =>
         this.Where(kv => kv.Value == tile)
             .Select(kv => kv.Key)
             .OrderBy(p => p.x)
@@ -111,30 +110,30 @@ internal class Map : Dictionary<Vector2Int, char>
     /// <summary>
     /// Determines whether the specified position is traversable on the map.
     /// </summary>
-    public bool IsOpen(Vector2Int pos) =>
+    public bool IsOpen(V2 pos) =>
         this.GetValueOrDefault(pos, '#') != '#';
 
     /// <summary>
     /// Computes the shortest path distances from each target tile to all reachable positions in the map.
     /// </summary>
-    public Dictionary<Vector2Int, int>[] TargetDistances() =>
+    public Dictionary<V2, int>[] TargetDistances() =>
         FindAll('S').Select(DistancesFrom).ToArray();
 
     /// <summary>
     /// Computes the shortest walking distance from the specified position to every reachable open tile on the map.
     /// </summary>
-    private Dictionary<Vector2Int, int> DistancesFrom(Vector2Int pos)
+    private Dictionary<V2, int> DistancesFrom(V2 pos)
     {
-        Dictionary<Vector2Int, int> distances = new Dictionary<Vector2Int, int> { [pos] = 0 };
-        Queue<Vector2Int> queue = new Queue<Vector2Int>();
+        Dictionary<V2, int> distances = new Dictionary<V2, int> { [pos] = 0 };
+        Queue<V2> queue = new Queue<V2>();
         queue.Enqueue(pos);
 
         while (queue.Count > 0) 
         {
-            Vector2Int position = queue.Dequeue();
-            foreach (Vector2Int direction in DIRECTIONS) 
+            V2 position = queue.Dequeue();
+            foreach (V2 direction in DIRECTIONS) 
             {
-                Vector2Int next = position + direction;
+                V2 next = position + direction;
                 if (!IsOpen(next) || distances.ContainsKey(next)) continue;
                 distances[next] = distances[position] + 1;
                 queue.Enqueue(next);
@@ -146,24 +145,24 @@ internal class Map : Dictionary<Vector2Int, char>
     /// <summary>
     /// Determines whether every entity is positioned on a target tile.
     /// </summary>
-    public bool AllOnTarget(Vector2Int[] entities) =>
+    public bool AllOnTarget(V2[] entities) =>
         entities.All(e => this[e] == 'S');
 }
 
 /// <summary>
-/// Compares arrays of <see cref="Vector2Int"/> values by sequence content.
+/// Compares arrays of <see cref="V2"/> values by sequence content.
 /// </summary>
 /// <remarks>
 /// Two arrays are considered equal when they contain the same positions in the same order.
 /// The generated hash code is based on each vector in sequence, making this comparer suitable
 /// for hash-based collections that store ordered entity position states.
 /// </remarks>
-internal class Comparer : IEqualityComparer<Vector2Int[]> {
-    public bool Equals(Vector2Int[] a, Vector2Int[] b) => a.AsSpan().SequenceEqual(b);
+internal class Comparer : IEqualityComparer<V2[]> {
+    public bool Equals(V2[] a, V2[] b) => a.AsSpan().SequenceEqual(b);
 
-    public int GetHashCode(Vector2Int[] entities) {
+    public int GetHashCode(V2[] entities) {
         HashCode hash = new HashCode();
-        foreach (Vector2Int e in entities) {
+        foreach (V2 e in entities) {
             hash.Add(e);
         }
         return hash.ToHashCode();

@@ -2,12 +2,11 @@ namespace AdventOfCode.Y2025.Day04;
 
 using System;
 using System.Collections.Generic;
+using V2 = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Printing Department")]
 class Solution : Solver
 {
-    private readonly record struct V2(int X, int Y);
-
     private static readonly V2[] DIRS = new V2[]
     {
         new(-1,-1), new(0,-1), new(1,-1),
@@ -79,9 +78,9 @@ class Solution : Solver
         while (queue.Count > 0)
         {
             V2 roll = queue.Dequeue();
-            if (grid[roll.Y, roll.X] != '@') continue;
+            if (grid[roll.y, roll.x] != '@') continue;
 
-            grid[roll.Y, roll.X] = '.';
+            grid[roll.y, roll.x] = '.';
             totalRemoved++;
 
             foreach (V2 dir in DIRS)
@@ -124,8 +123,8 @@ class Solution : Solver
     private static void UpdateNeighbor(char[,] grid, int[,] neighborCount, Queue<V2> queue,
         int width, int height, V2 roll, V2 dir)
     {
-        int nx = roll.X + dir.X;
-        int ny = roll.Y + dir.Y;
+        int nx = roll.x + dir.x;
+        int ny = roll.y + dir.y;
 
         if (nx < 0 || nx >= width || ny < 0 || ny >= height) return;
         if (grid[ny, nx] != '@') return;
@@ -140,8 +139,8 @@ class Solution : Solver
         int neighbors = 0;
         foreach (V2 dir in DIRS)
         {
-            int nx = x + dir.X;
-            int ny = y + dir.Y;
+            int nx = x + dir.x;
+            int ny = y + dir.y;
             if (nx < 0 || nx >= width || ny < 0 || ny >= height) continue;
             if (grid[ny, nx] == '@') neighbors++;
         }

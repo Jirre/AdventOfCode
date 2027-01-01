@@ -3,7 +3,7 @@ namespace AdventOfCode.Y2026.Day09;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Shared.Numerics;
+using V2 = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Peaceful Parlor")]
 class Solution : Solver 
@@ -14,12 +14,12 @@ class Solution : Solver
 
 public class Grid
 {
-    private static readonly Vector2Int UP = new(0, -1), RIGHT = new(1, 0), DOWN = new(0, 1), LEFT = new(-1, 0);
-    private static readonly Vector2Int[] DIRECTIONS = { UP, RIGHT, DOWN, LEFT };
+    private static readonly V2 UP = new(0, -1), RIGHT = new(1, 0), DOWN = new(0, 1), LEFT = new(-1, 0);
+    private static readonly V2[] DIRECTIONS = { UP, RIGHT, DOWN, LEFT };
 
     private const char WALL = '#';
     // Each pipe shape specifies its two connection directions and its score contribution.
-    private static readonly Dictionary<char, (Vector2Int[] Dirs, int Time)> SHAPES = new()
+    private static readonly Dictionary<char, (V2[] Dirs, int Time)> SHAPES = new()
     {
         ['|'] = (new[] { UP, DOWN }, 2),
         ['-'] = (new[] { LEFT, RIGHT }, 3),
@@ -32,16 +32,16 @@ public class Grid
     /// <summary>
     /// Finds the shape matching a cell's confirmed connections.
     /// </summary>
-    private char ShapeToConnection(Vector2Int pos) => SHAPES
+    private char ShapeToConnection(V2 pos) => SHAPES
         .First(s => s.Value.Dirs.Select(d => pos + d).ToHashSet().SetEquals(_solved[pos])).Key;
 
     private readonly string[] _rows;
     private readonly int _width;
     // Connections are stored symmetrically at both endpoints; unsolved edges are still candidates.
-    private readonly Dictionary<Vector2Int, HashSet<Vector2Int>> _solved = new();
-    private readonly Dictionary<Vector2Int, HashSet<Vector2Int>> _unsolved = new();
+    private readonly Dictionary<V2, HashSet<V2>> _solved = new();
+    private readonly Dictionary<V2, HashSet<V2>> _unsolved = new();
     private readonly Group _group;
-    private readonly Queue<Vector2Int> _pending = new();
+    private readonly Queue<V2> _pending = new();
 
     /// <summary>
     /// Builds candidate connections and applies the fixed shapes in the input.
@@ -51,25 +51,25 @@ public class Grid
         _rows = input.Replace("\r", "").Split('\n', StringSplitOptions.RemoveEmptyEntries);
         _width = _rows[0].Length;
         
-        List<Vector2Int> open = 
+        List<V2> open = 
             Enumerable.Range(0, _rows.Length)
                 .SelectMany(y => 
-                    Enumerable.Range(0, _width).Select(x => new Vector2Int(x, y)))
+                    Enumerable.Range(0, _width).Select(x => new V2(x, y)))
                 .Where(IsAccessible)
                 .ToList();
         
         _group = new Group(_rows.Length * _width, open.Count);
 
-        foreach (Vector2Int pos in open)
+        foreach (V2 pos in open)
         {
-            _solved[pos] = new HashSet<Vector2Int>();
+            _solved[pos] = new HashSet<V2>();
             _unsolved[pos] = DIRECTIONS.Select(d => pos + d).Where(IsAccessible).ToHashSet();
             _pending.Enqueue(pos);
         }
 
-        foreach (Vector2Int pos in open.Where(p => SHAPES.ContainsKey(_rows[p.y][p.x])))
+        foreach (V2 pos in open.Where(p => SHAPES.ContainsKey(_rows[p.y][p.x])))
         {
-            HashSet<Vector2Int> connected = SHAPES[_rows[pos.y][pos.x]].Dirs.Select(d => pos + d).ToHashSet();
+            HashSet<V2> connected = SHAPES[_rows[pos.y][pos.x]].Dirs.Select(d => pos + d).ToHashSet();
             CollapseCell(pos, connected.Contains);
         }
     }
@@ -82,7 +82,7 @@ public class Grid
     {
         do
         {
-            while (_pending.TryDequeue(out Vector2Int pos))
+            while (_pending.TryDequeue(out V2 pos))
             {
                 int connected = _solved[pos].Count, undecided = _unsolved[pos].Count;
 
@@ -109,12 +109,12 @@ public class Grid
     /// <summary>
     /// 1 + tiles from the top edge + 1000 * tiles from the left edge
     /// </summary>
-    private static long PositionFactor(Vector2Int pos) => 1L + pos.y + 1000L * pos.x;
+    private static long PositionFactor(V2 pos) => 1L + pos.y + 1000L * pos.x;
 
     /// <summary>
     /// Once everything is one group, the last edge may close the loop; before that, none may.
     /// </summary>
-    private void PreventPrematureLoops(Vector2Int pos)
+    private void PreventPrematureLoops(V2 pos)
     {
         if (_group.Count == 1) return;
 
@@ -127,13 +127,13 @@ public class Grid
     /// <summary>
     /// Resolves every remaining candidate edge at a cell using the supplied rule.
     /// </summary>
-    private void CollapseCell(Vector2Int pos, Func<Vector2Int, bool> connect) =>
+    private void CollapseCell(V2 pos, Func<V2, bool> connect) =>
         _unsolved[pos].ToList().ForEach(adj => Resolve(pos, adj, connect(adj)));
 
     /// <summary>
     /// Decides an edge at both endpoints and schedules them for further propagation.
     /// </summary>
-    private void Resolve(Vector2Int a, Vector2Int b, bool connect)
+    private void Resolve(V2 a, V2 b, bool connect)
     {
         _unsolved[a].Remove(b);
         _unsolved[b].Remove(a);
@@ -149,9 +149,9 @@ public class Grid
         _pending.Enqueue(b);
     }
     
-    private int IndexOf(Vector2Int p) => p.y * _width + p.x;
+    private int IndexOf(V2 p) => p.y * _width + p.x;
     
-    private bool IsAccessible(Vector2Int p) => p.x >= 0 && p.x < _width && p.y >= 0 && p.y < _rows.Length && 
+    private bool IsAccessible(V2 p) => p.x >= 0 && p.x < _width && p.y >= 0 && p.y < _rows.Length && 
                                                _rows[p.y][p.x] != WALL;
     
     private class Group(int capacity, int count)

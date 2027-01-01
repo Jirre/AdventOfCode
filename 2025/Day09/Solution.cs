@@ -3,18 +3,13 @@ namespace AdventOfCode.Y2025.Day09;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using V2 = Shared.Numerics.Vector2<int>;
+using Rect = Shared.Numerics.Rect<long>;
 
 [ProblemName("Movie Theater")]
 class Solution : Solver
 {
-    // ReSharper disable InconsistentNaming
-    private readonly record struct Rect(int aX, int aY, int bX, int bY)
-    {
-        public long Area { get; init; } = (long)(bX - aX + 1) * (bY - aY + 1);
-    }
-    private readonly record struct V2(int X, int Y);
-    // ReSharper restore InconsistentNaming
-    
+   
     public object PartOne(string input)
     {
         V2[] points = ParsePoints(input);
@@ -30,7 +25,7 @@ class Solution : Solver
         Rect[] boundaries = ParseBoundaries(points);
 
         return ParseRects(points)
-            .Where(r => boundaries.All(b => !AABB(r, b)))
+            .Where(r => !boundaries.Any(r.Overlaps))
             .OrderByDescending(r => r.Area)
             .FirstOrDefault().Area;
     }
@@ -48,43 +43,14 @@ class Solution : Solver
     private static IEnumerable<Rect> ParseRects(V2[] points)
     {
         for (int i = 0; i < points.Length - 1; i++)
-        {
-            for (int j = i + 1; j < points.Length; j++)
-            {
-                yield return ParseRect(points[i], points[j]);
-            }
-        }
+        for (int j = i + 1; j < points.Length; j++)
+            yield return new Rect(points[i].To<long>(), points[j].To<long>());
     }
-    
-    private static Rect ParseRect(V2 a, V2 b) =>
-        new Rect(
-            Math.Min(a.X, b.X),
-            Math.Min(a.Y, b.Y),
-            Math.Max(a.X, b.X),
-            Math.Max(a.Y, b.Y));
 
     /// <summary>
     /// Converts a closed polyline into a set of boundary rectangles
-    /// These rectangles use inclusive coordinates to match <see cref="AABB(Rect, Rect)"/>.
     /// </summary>
-    private static Rect[] ParseBoundaries(V2[] points) {
-        int pointCount = points.Length;
-        Rect[] boundaries = new Rect[pointCount];
-        for (int i = 0; i < pointCount; i++) {
-            V2 p1 = points[i];
-            V2 p2 = points[(i + 1) % pointCount];
-            boundaries[i] = ParseRect(p1, p2);
-        }
-        return boundaries;
-    }
-    
-    /// <summary>
-    /// Tests whether two rectangles overlap using inclusive bounds.
-    /// </summary>
-    // ReSharper disable once InconsistentNaming
-    private static bool AABB(Rect a, Rect b) =>
-        a.bX > b.aX &&
-        a.aX < b.bX &&
-        a.bY > b.aY &&
-        a.aY < b.bY;
+    private static Rect[] ParseBoundaries(V2[] points) =>
+        points.Select((p, i) => 
+            new Rect(p.To<long>(), points[(i + 1) % points.Length].To<long>())).ToArray();
 }

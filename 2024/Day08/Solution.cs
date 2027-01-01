@@ -3,7 +3,7 @@ namespace AdventOfCode.Y2024.Day08;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Shared.Numerics;
+using Vector2Int = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Resonant Collinearity")]
 class Solution : Solver

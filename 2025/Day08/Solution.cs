@@ -3,11 +3,10 @@ namespace AdventOfCode.Y2025.Day08;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using V3 = Shared.Numerics.Vector3<int>;
 
 [ProblemName("Playground")]
 class Solution : Solver {
-
-    private readonly record struct V3(int X, int Y, int Z);
     
     public object PartOne(string input)
     {
@@ -55,7 +54,7 @@ class Solution : Solver {
                 break;
         }
         
-        return (long)lastA.X * (long)lastB.X;
+        return (long)lastA.x * (long)lastB.y;
     }
     
     private static List<V3> ParseCoordinates(string input)
@@ -72,18 +71,6 @@ class Solution : Solver {
                 );
             })
             .ToList();
-    }
-
-    /// <summary>
-    /// Get the distance between nodes
-    /// (no need to sqrt it as we don't actively need the accurate distance, just an ordering based on distance)
-    /// </summary>
-    private static long GetDistanceSquared(V3 a, V3 b)
-    {
-        long dx = a.X - b.X;
-        long dy = a.Y - b.Y;
-        long dz = a.Z - b.Z;
-        return dx * dx + dy * dy + dz * dz;
     }
 
     private readonly struct Pair(int a, int b, long distance)
@@ -103,7 +90,7 @@ class Solution : Solver {
 
         for (int i = 0; i < pointCount; i++)
         for (int j = i + 1; j < pointCount; j++)
-            result.Add(new Pair(i, j, GetDistanceSquared(points[i], points[j])));
+            result.Add(new Pair(i, j, V3.SquaredDistance(points[i], points[j])));
 
         return result;
     }

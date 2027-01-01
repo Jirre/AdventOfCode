@@ -1,24 +1,23 @@
-using System.Collections.Concurrent;
-using Shared.Numerics;
 
 namespace AdventOfCode.Y2024.Day21;
 
 using System;
 using System.Collections.Generic;
-using Cache = ConcurrentDictionary<(char currentKey, char nextKey, int depth), long>;
+using V2 = Shared.Numerics.Vector2<int>;
+using Cache = System.Collections.Concurrent.ConcurrentDictionary<(char currentKey, char nextKey, int depth), long>;
 
 [ProblemName("Keypad Conundrum")]
 class Solution : Solver {
     
     private class Keypad
     {
-        private readonly Dictionary<Vector2Int, char> _keys;
-        private readonly Dictionary<char, Vector2Int> _positions;
+        private readonly Dictionary<V2, char> _keys;
+        private readonly Dictionary<char, V2> _positions;
 
         public Keypad(string layout)
         {
-            _keys = new Dictionary<Vector2Int, char>();
-            _positions = new Dictionary<char, Vector2Int>();
+            _keys = new Dictionary<V2, char>();
+            _positions = new Dictionary<char, V2>();
 
             string[] lines = layout.Split('\n');
 
@@ -26,7 +25,7 @@ class Solution : Solver {
             {
                 for (int x = 0; x < lines[y].Length; x++)
                 {
-                    Vector2Int position = new Vector2Int(x, -y);
+                    V2 position = new V2(x, -y);
                     char key = lines[y][x];
 
                     _keys[position] = key;
@@ -35,10 +34,10 @@ class Solution : Solver {
             }
         }
 
-        public Vector2Int GetPosition(char key) =>
+        public V2 GetPosition(char key) =>
             _positions[key];
 
-        public bool IsEmpty(Vector2Int position) =>
+        public bool IsEmpty(V2 position) =>
             !_keys.TryGetValue(position, out char key) || key == ' ';
     }
 
@@ -119,8 +118,8 @@ class Solution : Solver {
     {
         Keypad keypad = keypads[keypadIndex];
 
-        Vector2Int current = keypad.GetPosition(currentKey);
-        Vector2Int next = keypad.GetPosition(nextKey);
+        V2 current = keypad.GetPosition(currentKey);
+        V2 next = keypad.GetPosition(nextKey);
 
         int dx = next.x - current.x;
         int dy = next.y - current.y;
@@ -131,7 +130,7 @@ class Solution : Solver {
         long best = long.MaxValue;
 
         // Try vertical -> horizontal.
-        if (!keypad.IsEmpty(new Vector2Int(current.x, next.y)))
+        if (!keypad.IsEmpty(new V2(current.x, next.y)))
         {
             best = Math.Min(
                 best,
@@ -143,7 +142,7 @@ class Solution : Solver {
         }
 
         // Try horizontal -> vertical.
-        if (!keypad.IsEmpty(new Vector2Int(next.x, current.y)))
+        if (!keypad.IsEmpty(new V2(next.x, current.y)))
         {
             best = Math.Min(
                 best,

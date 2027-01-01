@@ -1,15 +1,15 @@
+namespace AdventOfCode.Y2024.Day13;
+
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
-using Shared.Numerics;
-
-namespace AdventOfCode.Y2024.Day13;
+using V2 = Shared.Numerics.Vector2<long>;
 
 [ProblemName("Claw Contraption")]
 class Solution : Solver {
 
-    private record Context(Vector2Long AMovement, Vector2Long BMovement, Vector2Long Target);
+    private record Context(V2 AMovement, V2 BMovement, V2 Target);
     
     public object PartOne(string input) => Parse(input).Sum(GetCost);
     public object PartTwo(string input) => Parse(input, offset: 10000000000000).Sum(GetCost);
@@ -25,9 +25,9 @@ class Solution : Solver {
                 .Select(m => long.Parse(m.Value))
                 .ToArray();
             
-            Vector2Long buttonA = new(coordinates[0], coordinates[1]);
-            Vector2Long buttonB = new(coordinates[2], coordinates[3]);
-            Vector2Long target  = new(coordinates[4] + offset, coordinates[5] + offset);
+            V2 buttonA = new(coordinates[0], coordinates[1]);
+            V2 buttonB = new(coordinates[2], coordinates[3]);
+            V2 target  = new(coordinates[4] + offset, coordinates[5] + offset);
 
             yield return new Context(buttonA, buttonB, target);
         }
@@ -39,9 +39,9 @@ class Solution : Solver {
     /// </summary>
     private static long GetCost(Context context)
     {
-        Vector2Long a = context.AMovement;
-        Vector2Long b = context.BMovement;
-        Vector2Long target = context.Target;
+        V2 a = context.AMovement;
+        V2 b = context.BMovement;
+        V2 target = context.Target;
         
         long mainDet = Determinant(a, b);
         // Check if there is a solution
@@ -62,6 +62,6 @@ class Solution : Solver {
         return 0;
     }
     
-    private static long Determinant(Vector2Long a, Vector2Long b) => 
+    private static long Determinant(V2 a, V2 b) => 
         a.x * b.y - a.y * b.x;
 }

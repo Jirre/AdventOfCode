@@ -3,7 +3,7 @@ namespace AdventOfCode.Y2026.Day06;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Shared.Numerics;
+using V2 = Shared.Numerics.Vector2<int>;
 
 [ProblemName("Obscured Airfield")]
 class Solution : Solver
@@ -11,7 +11,7 @@ class Solution : Solver
     private class Grid
     {
         public int Size { get; }
-        public Dictionary<string, Vector2Int> Positions { get; }
+        public Dictionary<string, V2> Positions { get; }
         private readonly Dictionary<string, HashSet<string>> _neighbours = new();
 
         public Grid(string input)
@@ -58,7 +58,7 @@ class Solution : Solver
         /// <summary>
         /// Assigns coordinates relative to two adjacent corners of the square grid.
         /// </summary>
-        private Dictionary<string, Vector2Int> BuildPositions()
+        private Dictionary<string, V2> BuildPositions()
         {
             int m = Size - 1;
             // Only corners have two neighbours; adjacent corners are m wires apart.
@@ -70,7 +70,7 @@ class Solution : Solver
             // With corners at (0,0) and (m,0), d1 = x + y and d2 = m - x + y.
             return _neighbours.Keys.ToDictionary(
                 id => id,
-                id => new Vector2Int((d1[id] - d2[id] + m) / 2, (d1[id] + d2[id] - m) / 2));
+                id => new V2((d1[id] - d2[id] + m) / 2, (d1[id] + d2[id] - m) / 2));
         }
     }
     
@@ -80,7 +80,7 @@ class Solution : Solver
     public object PartOne(string input) {
         Grid grid = new Grid(input);
         int mid = grid.Size / 2;
-        string id = grid.Positions.First(kv => kv.Value == new Vector2Int(mid, mid)).Key;
+        string id = grid.Positions.First(kv => kv.Value == new V2(mid, mid)).Key;
         return int.TryParse(id, out int n) ? n : id;
     }
 
@@ -90,7 +90,7 @@ class Solution : Solver
     public object PartTwo(string input)
     {
         Grid grid = new Grid(input);
-        Dictionary<string, Vector2Int> targets = new Dictionary<string, Vector2Int>
+        Dictionary<string, V2> targets = new Dictionary<string, V2>
         {
             ["1"] = new(47, 30),
             ["2"] = new(29, 59),
@@ -98,34 +98,34 @@ class Solution : Solver
         };
 
         // Rotation and reflection conversion functions.
-        Func<Vector2Int, Vector2Int>[] orientations =
+        Func<V2, V2>[] orientations =
         {
-            p => new Vector2Int(p.x, p.y),
-            p => new Vector2Int(p.x, -p.y),
-            p => new Vector2Int(-p.x, p.y),
-            p => new Vector2Int(-p.x, -p.y),
+            p => new V2(p.x, p.y),
+            p => new V2(p.x, -p.y),
+            p => new V2(-p.x, p.y),
+            p => new V2(-p.x, -p.y),
 
-            p => new Vector2Int(p.y, p.x),
-            p => new Vector2Int(p.y, -p.x),
-            p => new Vector2Int(-p.y, p.x),
-            p => new Vector2Int(-p.y, -p.x)
+            p => new V2(p.y, p.x),
+            p => new V2(p.y, -p.x),
+            p => new V2(-p.y, p.x),
+            p => new V2(-p.y, -p.x)
         };
 
-        foreach (Func<Vector2Int, Vector2Int> orientation in orientations)
+        foreach (Func<V2, V2> orientation in orientations)
         {
-            Vector2Int node1 = orientation(grid.Positions["1"]);
-            Vector2Int target1 = targets["1"];
+            V2 node1 = orientation(grid.Positions["1"]);
+            V2 target1 = targets["1"];
 
-            Vector2Int shift = new(
+            V2 shift = new(
                 target1.x - node1.x,
                 target1.y - node1.y
             );
 
             bool matches = true;
             
-            foreach (KeyValuePair<string, Vector2Int> target in targets)
+            foreach (KeyValuePair<string, V2> target in targets)
             {
-                Vector2Int position = orientation(grid.Positions[target.Key]);
+                V2 position = orientation(grid.Positions[target.Key]);
                 position += shift;
 
                 if (position == target.Value) continue;
@@ -136,7 +136,7 @@ class Solution : Solver
             if (!matches)
                 continue;
             
-            Vector2Int result = orientation(grid.Positions["2026"]);
+            V2 result = orientation(grid.Positions["2026"]);
             result += shift;
 
             return $"{result.x},{result.y}";
